@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyên tố Carbon (C) - Bảng Tuần Hoàn STEM</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.55;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .element-tile {
+      width: 96px;
+      height: 106px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #0284c7, #0369a1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      flex-shrink: 0;
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tile-symbol {
+      font-size: 2.3rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .tile-mass {
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .hero-info h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-info .sub-name {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid #293548;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    ul.prop-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.prop-list li {
+      background: rgba(15, 23, 42, 0.55);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+    }
+
+    .chem-eq {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: #0f172a;
+      border-radius: 8px;
+      font-family: "Courier New", monospace;
+      font-size: 0.86rem;
+      color: #7dd3fc;
+      overflow-x: auto;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 8px;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-card">
+      <div class="element-tile">
+        <div class="tile-top">
+          <span>6</span>
+          <span>IVA</span>
+        </div>
+        <div class="tile-symbol">C</div>
+        <div class="tile-mass">12,011</div>
+      </div>
+      <div class="hero-info">
+        <h1>Carbon (Cacbon)</h1>
+        <div class="sub-name">Carbon • Nguyên tử khối: 12,011 amu</div>
+        <span class="tag">Phi kim • Chu kỳ 2 • Nhóm IVA</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">1. Thông số cơ bản & Vật lý</div>
+      <div class="grid-2">
+        <div class="stat-box">
+          <div class="stat-label">Cấu hình electron</div>
+          <div class="stat-value">1s² 2s² 2p²</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Độ âm điện / Số oxi hóa</div>
+          <div class="stat-value">2,55 (-4, +2, +4)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Trạng thái (20 °C)</div>
+          <div class="stat-value">Rắn</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Nhiệt độ nóng chảy</div>
+          <div class="stat-value">~3.550 °C</div>
+        </div>
+        <div class="stat-box" style="grid-column: span 2;">
+          <div class="stat-label">Khối lượng riêng</div>
+          <div class="stat-value">2,26 g/cm³ (than chì) • 3,51 g/cm³ (kim cương)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Tính chất vật lý nổi bật</div>
+      <ul class="prop-list">
+        <li><strong>Tính thù hình đa dạng:</strong> Có nhiều dạng thù hình có tính chất trái ngược nhau như <em>kim cương</em> (cứng nhất tự nhiên, trong suốt, cách điện), <em>than chì</em> (mềm, màu xám đen, dẫn điện) và <em>fullerene, graphene</em>.</li>
+        <li><strong>Tính hấp phụ:</strong> Than hoạt tính có cấu trúc xốp, diện tích bề mặt lớn nên hấp phụ tốt chất khí và chất tan.</li>
+        <li><strong>Độ bền nhiệt cao:</strong> Không tan trong nước và các dung môi thông thường; chịu nhiệt độ rất cao.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Tính chất hóa học đặc trưng</div>
+      <ul class="prop-list">
+        <li>
+          <strong>Vừa có tính khử, vừa có tính oxi hóa:</strong> Ở điều kiện thường khá trơ, khi đun nóng phản ứng với nhiều chất (đặc trưng là tính khử).
+        </li>
+        <li>
+          <strong>Tác dụng với Oxygen:</strong> Cháy tạo khí CO₂; thiếu O₂ sinh ra khí độc CO.
+          <code class="chem-eq">C + O₂ → CO₂ (t°)   |   2C + O₂ → 2CO (t°)</code>
+        </li>
+        <li>
+          <strong>Khử nhiều oxide kim loại:</strong> Dùng khử oxide kim loại đứng sau Al ở nhiệt độ cao.
+          <code class="chem-eq">2CuO + C → 2Cu + CO₂ (t°)</code>
+        </li>
+        <li>
+          <strong>Tác dụng với Hydrogen & Kim loại:</strong> Thể hiện tính oxi hóa khi tạo CH₄ hoặc carbide.
+          <code class="chem-eq">C + 2H₂ → CH₄ (t°, xt)   |   Ca + 2C → CaC₂ (t°)</code>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">4. Ứng dụng thực tế (STEM)</div>
+      <ul class="prop-list">
+        <li>Nền tảng của hóa học hữu cơ và sự sống; ứng dụng làm nhiên liệu, than hoạt tính lọc nước, điện cực, vật liệu composite/sợi carbon.</li>
+      </ul>
+    </div>
+
+    <div class="footer">Dự án Bảng Tuần Hoàn Hóa Học Tương Tác • STEM</div>
+  </div>
+</body>
+</html>
