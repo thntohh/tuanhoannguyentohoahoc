@@ -8,9 +8,13 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --card-dark: #090d16;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --border: #334155;
     }
 
     * {
@@ -31,24 +35,24 @@
 
     .container {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
     }
 
     .hero-card {
       background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 16px;
+      gap: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
     .element-tile {
-      width: 96px;
-      height: 106px;
+      width: 92px;
+      height: 102px;
       border-radius: 14px;
       background: linear-gradient(145deg, #0284c7, #0369a1);
       display: flex;
@@ -66,27 +70,27 @@
     }
 
     .tile-symbol {
-      font-size: 2.3rem;
+      font-size: 2.25rem;
       font-weight: 800;
       text-align: center;
       line-height: 1;
     }
 
     .tile-mass {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-align: center;
     }
 
     .hero-info h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .hero-info .sub-name {
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
     }
 
     .tag {
@@ -96,25 +100,99 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
     .section {
       background: var(--card);
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+    }
+
+    /* Mô hình 2D & 3D */
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .viewer-box {
+      background: var(--card-dark);
+      border: 1px solid #263244;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 10px;
+      touch-action: none;
+    }
+
+    .controls-row {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .note-box {
+      width: 100%;
+      max-width: 460px;
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .note-box strong {
+      color: var(--accent-2);
     }
 
     .grid-2 {
@@ -137,7 +215,7 @@
     }
 
     .stat-value {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
     }
 
@@ -163,7 +241,7 @@
       background: #0f172a;
       border-radius: 8px;
       font-family: "Courier New", monospace;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #7dd3fc;
       overflow-x: auto;
     }
@@ -192,6 +270,47 @@
         <h1>Carbon (Cacbon)</h1>
         <div class="sub-name">Carbon • Nguyên tử khối: 12,011 amu</div>
         <span class="tag">Phi kim • Chu kỳ 2 • Nhóm IVA</span>
+      </div>
+    </div>
+
+    <!-- MÔ HÌNH 2D & 3D TƯƠNG TÁC -->
+    <div class="section">
+      <div class="section-title">Mô hình 2D & 3D tương tác</div>
+
+      <div class="mode-tabs">
+        <button class="btn active" id="tab2d" onclick="switchView('2d')">Mô hình 2D & Quá trình liên kết</button>
+        <button class="btn" id="tab3d" onclick="switchView('3d')">Mô hình 3D (Xoay tự do)</button>
+      </div>
+
+      <!-- KHUNG 2D -->
+      <div class="viewer-box" id="panel2d">
+        <canvas id="canvas2d" width="460" height="320"></canvas>
+
+        <div class="controls-row">
+          <button class="btn active" id="btnStateNormal" onclick="setBondMode('normal')">Nguyên tử C (6e)</button>
+          <button class="btn" id="btnStateShare" onclick="setBondMode('share')">Góp chung 4e (CH₄)</button>
+          <button class="btn" id="btnStateTransfer" onclick="setBondMode('transfer')">Xu hướng nhường/nhận</button>
+        </div>
+
+        <div class="note-box" id="desc2d">
+          <strong>Cấu tạo lớp electron của Carbon (Z = 6):</strong> Lớp 1 có <strong>2e</strong>, lớp ngoài cùng (lớp 2) có <strong>4e hóa trị</strong>. Vì có 4e lớp ngoài, Carbon đặc trưng bởi xu hướng <strong>góp chung electron</strong> tạo liên kết cộng hóa trị.
+        </div>
+      </div>
+
+      <!-- KHUNG 3D -->
+      <div class="viewer-box" id="panel3d" style="display: none;">
+        <canvas id="canvas3d" width="460" height="320"></canvas>
+
+        <div class="controls-row">
+          <button class="btn active" id="btn3dAtom" onclick="setModel3DType('atom')">Nguyên tử 3D</button>
+          <button class="btn" id="btn3dDiamond" onclick="setModel3DType('diamond')">Mạng kim cương 3D</button>
+          <button class="btn" id="btnAutoSpin" onclick="toggleSpin()">Tự xoay: BẬT</button>
+          <button class="btn" onclick="reset3D()">Đặt lại góc</button>
+        </div>
+
+        <div class="note-box" id="desc3d">
+          <strong>Hướng dẫn xoay 3D:</strong> Dùng chuột hoặc ngón tay kéo trực tiếp trên khung để xoay mô hình 3D theo mọi hướng. Chuyển giữa <strong>Nguyên tử 3D</strong> và <strong>Mạng kim cương 3D</strong> (mỗi nguyên tử C liên kết cộng hóa trị tứ diện với 4 nguyên tử C lân cận).
+        </div>
       </div>
     </div>
 
@@ -234,7 +353,7 @@
       <div class="section-title">3. Tính chất hóa học đặc trưng</div>
       <ul class="prop-list">
         <li>
-          <strong>Vừa có tính khử, vừa có tính oxi hóa:</strong> Ở điều kiện thường khá trơ, khi đun nóng phản ứng với nhiều chất (đặc trưng là tính khử).
+          <strong>Vừa có tính khử, vừa có tính oxi hóa:</strong> Ở điều kiện thường khá trơ về mặt hóa học, nhưng khi đun nóng phản ứng với nhiều chất (đặc trưng là tính khử).
         </li>
         <li>
           <strong>Tác dụng với Oxygen:</strong> Cháy tạo khí CO₂; thiếu O₂ sinh ra khí độc CO.
@@ -260,5 +379,166 @@
 
     <div class="footer">Dự án Bảng Tuần Hoàn Hóa Học Tương Tác • STEM</div>
   </div>
-</body>
-</html>
+
+  <script>
+    // --- CHUYỂN ĐỔI TAB 2D / 3D ---
+    let currentTab = "2d";
+    function switchView(tab) {
+      currentTab = tab;
+      document.getElementById("tab2d").classList.toggle("active", tab === "2d");
+      document.getElementById("tab3d").classList.toggle("active", tab === "3d");
+      document.getElementById("panel2d").style.display = tab === "2d" ? "flex" : "none";
+      document.getElementById("panel3d").style.display = tab === "3d" ? "flex" : "none";
+    }
+
+    // --- MÔ HÌNH 2D & QUÁ TRÌNH LIÊN KẾT / NHƯỜNG - GÓP ELECTRON ---
+    const c2d = document.getElementById("canvas2d");
+    const ctx2d = c2d.getContext("2d");
+    let bondMode = "normal"; // 'normal' | 'share' | 'transfer'
+    let animProgress = 0;
+
+    function setBondMode(mode) {
+      bondMode = mode;
+      animProgress = 0;
+      document.getElementById("btnStateNormal").classList.toggle("active", mode === "normal");
+      document.getElementById("btnStateShare").classList.toggle("active", mode === "share");
+      document.getElementById("btnStateTransfer").classList.toggle("active", mode === "transfer");
+
+      const desc = document.getElementById("desc2d");
+      if (mode === "normal") {
+        desc.innerHTML = "<strong>Cấu tạo lớp electron của Carbon (Z = 6):</strong> Lớp 1 có <strong>2e</strong>, lớp ngoài cùng (lớp 2) có <strong>4e hóa trị</strong>. Vì có 4e lớp ngoài, Carbon đặc trưng bởi xu hướng <strong>góp chung electron</strong> tạo liên kết cộng hóa trị.";
+      } else if (mode === "share") {
+        desc.innerHTML = "<strong>Quá trình góp chung electron (tạo CH₄):</strong> Mỗi nguyên tử H mang 1e góp chung với 4e lớp ngoài của C tạo thành <strong>4 cặp electron dùng chung</strong>, giúp C đạt cấu hình bền 8e (như Neon) và mỗi H đạt 2e (như Helium).";
+      } else {
+        desc.innerHTML = "<strong>Giải thích về nhường/nhận electron:</strong> Để nhường hết 4e thành C⁴⁺ hoặc nhận thêm 4e thành C⁴⁻ cần tốn rất nhiều năng lượng (lực hút hạt nhân lớn, mật độ điện tích cao). Do đó, trong hầu hết hợp chất, Carbon <strong>ưu tiên góp chung electron</strong> hơn là nhường/nhận hẳn 4e.";
+      }
+    }
+
+    function drawElectron(ctx, x, y, color, label) {
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      if (label) {
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 9px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, x, y + 0.5);
+      }
+    }
+
+    function draw2D() {
+      ctx2d.clearRect(0, 0, c2d.width, c2d.height);
+      animProgress = Math.min(1, animProgress + 0.03);
+
+      const cx = c2d.width / 2;
+      const cy = c2d.height / 2 + 6;
+
+      if (bondMode === "share") {
+        // Vẽ phân tử CH4: C ở giữa, 4 nguyên tử H xung quanh góp chung 1 cặp e mỗi phía
+        const hCoords = [
+          { x: cx, y: cy - 105, vx: cx, vy: cy - 62 },      // trên
+          { x: cx + 108, y: cy, vx: cx + 62, vy: cy },       // phải
+          { x: cx, y: cy + 105, vx: cx, vy: cy + 62 },      // dưới
+          { x: cx - 108, y: cy, vx: cx - 62, vy: cy }       // trái
+        ];
+
+        // Vòng electron lớp ngoài C
+        ctx2d.beginPath();
+        ctx2d.arc(cx, cy, 62, 0, Math.PI * 2);
+        ctx2d.strokeStyle = "rgba(56, 189, 248, 0.45)";
+        ctx2d.setLineDash([5, 4]);
+        ctx2d.lineWidth = 1.5;
+        ctx2d.stroke();
+        ctx2d.setLineDash([]);
+
+        // 4 nguyên tử H
+        hCoords.forEach((h) => {
+          ctx2d.beginPath();
+          ctx2d.arc(h.x, h.y, 26, 0, Math.PI * 2);
+          ctx2d.strokeStyle = "rgba(52, 211, 153, 0.5)";
+          ctx2d.lineWidth = 1.5;
+          ctx2d.stroke();
+
+          ctx2d.beginPath();
+          ctx2d.arc(h.x, h.y, 13, 0, Math.PI * 2);
+          ctx2d.fillStyle = "#059669";
+          ctx2d.fill();
+          ctx2d.fillStyle = "#fff";
+          ctx2d.font = "bold 12px sans-serif";
+          ctx2d.textAlign = "center";
+          ctx2d.textBaseline = "middle";
+          ctx2d.fillText("H", h.x, h.y);
+
+          // Cặp electron góp chung di chuyển dần vào vùng giao nhau
+          const cStartX = cx + (h.vx - cx) * 0.85;
+          const cStartY = cy + (h.vy - cy) * 0.85;
+          const hStartX = h.x + (h.vx - h.x) * 0.45;
+          const hStartY = h.y + (h.vy - h.y) * 0.45;
+
+          const ex1 = cStartX + (h.vx - cStartX) * animProgress;
+          const ey1 = cStartY + (h.vy - cStartY) * animProgress;
+          const ex2 = hStartX + (h.vx - hStartX) * animProgress;
+          const ey2 = hStartY + (h.vy - hStartY) * animProgress;
+
+          // Lệch nhẹ 2 electron trong cặp dùng chung
+          const perpX = -(h.vy - cy) / 62 * 6;
+          const perpY = (h.vx - cx) / 62 * 6;
+
+          drawElectron(ctx2d, ex1 + perpX, ey1 + perpY, "#38bdf8", "e");
+          drawElectron(ctx2d, ex2 - perpX, ey2 - perpY, "#34d399", "e");
+        });
+
+        // Hạt nhân C ở giữa
+        ctx2d.beginPath();
+        ctx2d.arc(cx, cy, 24, 0, Math.PI * 2);
+        ctx2d.fillStyle = "#0284c7";
+        ctx2d.fill();
+        ctx2d.fillStyle = "#fff";
+        ctx2d.font = "bold 14px sans-serif";
+        ctx2d.textAlign = "center";
+        ctx2d.textBaseline = "middle";
+        ctx2d.fillText("6C", cx, cy);
+
+        ctx2d.fillStyle = "#94a3b8";
+        ctx2d.font = "12px sans-serif";
+        ctx2d.fillText("Góp chung 4 cặp electron tạo liên kết cộng hóa trị (CH₄)", cx, 20);
+        return;
+      }
+
+      // Chế độ bình thường hoặc minh họa xu hướng nhường/nhận
+      const r1 = 44;
+      const r2 = 86;
+
+      // Vòng tròn lớp 1 và lớp 2
+      [r1, r2].forEach((r, idx) => {
+        ctx2d.beginPath();
+        ctx2d.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx2d.strokeStyle = idx === 0 ? "rgba(148, 163, 184, 0.45)" : "rgba(56, 189, 248, 0.55)";
+        ctx2d.lineWidth = 1.6;
+        ctx2d.stroke();
+      });
+
+      // Hạt nhân Carbon
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx2d.fillStyle = "#0284c7";
+      ctx2d.fill();
+      ctx2d.strokeStyle = "#7dd3fc";
+      ctx2d.lineWidth = 2;
+      ctx2d.stroke();
+
+      ctx2d.fillStyle = "#ffffff";
+      ctx2d.font = "bold 13px sans-serif";
+      ctx2d.textAlign = "center";
+      ctx2d.textBaseline = "middle";
+      ctx2d.fillText("6p 6n", cx, cy);
+
+      // 2 electron lớp trong
+      [-Math.PI / 4, (3 * Math.PI) / 4].forEach((ang) => {
+        drawElectron(ctx2d, cx + r1 * Math.cos(ang),
